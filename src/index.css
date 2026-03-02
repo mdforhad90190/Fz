@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cyber-bg: #050505;
+  --color-cyber-surface: #0f0f0f;
+  --color-cyber-accent: #00ff41;
+  --color-cyber-border: #1a1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-white font-sans antialiased overflow-hidden;
+  }
+
+  /* Scanline effect */
+  body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.1;
+  }
+
+  /* Terminal glow */
+  .terminal-glow {
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+  }
+}
+
+@layer components {
+  .glass-header {
+    @apply bg-cyber-surface/80 backdrop-blur-md border-b border-cyber-border;
+  }
+
+  .cyber-card {
+    @apply bg-cyber-surface border border-cyber-border rounded-lg overflow-hidden;
+  }
+
+  .cyber-input {
+    @apply bg-black/50 border border-cyber-border rounded px-4 py-2 focus:outline-none focus:border-cyber-accent transition-colors text-sm font-mono;
+  }
+
+  .cyber-button-base {
+    @apply flex items-center gap-2 px-4 py-2 rounded font-mono text-sm transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .cyber-button-primary {
+    @apply flex items-center gap-2 px-4 py-2 rounded font-mono text-sm transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none bg-cyber-accent text-black hover:bg-cyber-accent/90;
+  }
+
+  .cyber-button-secondary {
+    @apply flex items-center gap-2 px-4 py-2 rounded font-mono text-sm transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none border border-cyber-accent text-cyber-accent hover:bg-cyber-accent/10;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cyber-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-border rounded-full hover:bg-cyber-accent/50 transition-colors;
+}

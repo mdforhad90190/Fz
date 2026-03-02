@@ -1,0 +1,6 @@
+{
+  "appId": "com.predator.cybersecurity",
+  "appName": "Predator Cybersecurity Assistant",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

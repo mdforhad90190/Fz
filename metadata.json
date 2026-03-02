@@ -1,0 +1,7 @@
+{
+  "name": "FZ Assistant - Elite Intelligence System",
+  "description": "FZ Assistant: A high-tier intelligence and security dashboard featuring real-time AI consultation, voice briefing, and multi-voice audio assistance.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

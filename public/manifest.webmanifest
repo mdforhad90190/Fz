@@ -1,0 +1,23 @@
+{
+  "name": "Predator Cybersecurity Assistant",
+  "short_name": "Predator",
+  "description": "Elite-tier cybersecurity expert and ethical hacking specialist dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#00FF00",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/cyber/192/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://picsum.photos/seed/cyber/512/512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
